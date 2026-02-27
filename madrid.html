@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rally iPad Madrid — Centro Histórico</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; }
+  #map { width: 100vw; height: 100vh; }
+  .custom-pin {
+    display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    color: #fff; font-weight: 700; font-size: 13px;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .pin-default { background: #E9C46A; color: #333; text-shadow: none; }
+  .pin-finish {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; font-size: 32px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+const stops = [
+  {n:1,  name:"Puerta o Arco de Santiago", lat:40.417234, lon:-3.7135706, type:"foto", act:"📸 Foto frente a Palacio de Oriente"},
+  {n:2,  name:"Jardines de Lepanto", lat:40.4175645, lon:-3.7124341, type:"video", act:"🎬 La única reina entre los reyes"},
+  {n:3,  name:"Monumento a Felipe IV", lat:40.4183418, lon:-3.7121865, type:"foto", act:"📸 Foto"},
+  {n:4,  name:"Catedral de la Almudena", lat:40.415651, lon:-3.714552, type:"pregunta", act:"❓ Pregunta"},
+  {n:5,  name:"Plaza de la Villa", lat:40.4152002, lon:-3.7105431, type:"pregunta", act:"❓ Pregunta"},
+  {n:6,  name:"Teatro Real / Ópera", lat:40.4181323, lon:-3.7102972, type:"video", act:"🎬 Vídeo"},
+  {n:7,  name:"Plaza de Isabel II", lat:40.4182400, lon:-3.7096, type:"foto", act:"📸 Foto"},
+  {n:8,  name:"Iglesia de San Ginés", lat:40.4172532, lon:-3.7070675, type:"pregunta", act:"❓ Pregunta"},
+  {n:9,  name:"Chocolatería San Ginés", lat:40.4169335, lon:-3.7069517, type:"foto", act:"📸 Foto"},
+  {n:10, name:"Puerta del Sol — Km 0", lat:40.4166359, lon:-3.7038101, type:"pregunta", act:"❓ Pregunta"},
+  {n:11, name:"El Oso y el Madroño", lat:40.4170313, lon:-3.7027423, type:"foto", act:"📸 Foto"},
+  {n:12, name:"Carlos III — El Tío Más Famoso", lat:40.4167747, lon:-3.7040086, type:"foto", act:"📸 Foto"},
+  {n:13, name:"Callejón del Gato", lat:40.4151205, lon:-3.7018624, type:"pregunta", act:"❓ Pregunta"},
+  {n:14, name:"Teatro Español", lat:40.4149459, lon:-3.7001863, type:"pregunta", act:"❓ Pregunta"},
+  {n:15, name:"Monumento a Lorca", lat:40.4147435, lon:-3.7004933, type:"foto", act:"📸 Foto"},
+  {n:16, name:"Plaza Jacinto Benavente", lat:40.4143338, lon:-3.7032862, type:"pregunta", act:"❓ Pregunta"},
+  {n:17, name:"Estatua Felipe III — Plaza Mayor", lat:40.4154150, lon:-3.7073776, type:"video", act:"🎬 Vídeo"},
+  {n:18, name:"Arco de Cuchilleros", lat:40.4148334, lon:-3.7080584, type:"foto", act:"📸 Foto"},
+  {n:19, name:"Mercado de San Miguel", lat:40.4153794, lon:-3.7089697, type:"pregunta", act:"❓ Pregunta"},
+  {n:20, name:"Calle del Codo", lat:40.4151085, lon:-3.7097539, type:"foto", act:"📸 Foto"},
+  {n:21, name:"San Nicolás de los Servitas", lat:40.4159178, lon:-3.7118782, type:"pregunta", act:"❓ Pregunta"},
+  {n:22, name:"Franja del Beso — FIN", lat:40.4184033, lon:-3.7131844, type:"foto", act:"📸 Foto Final"}
+];
+
+const map = L.map('map').setView([40.4163, -3.7075], 16);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+stops.forEach(s => {
+  let icon;
+  if (s.n === 22) {
+    icon = L.divIcon({
+      className: '',
+      html: `<div class="pin-finish">🏁</div>`,
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
+      popupAnchor: [0, -24]
+    });
+  } else {
+    icon = L.divIcon({
+      className: '',
+      html: `<div class="custom-pin pin-default">${s.n}</div>`,
+      iconSize: [32, 32],
+      iconAnchor: [16, 16],
+      popupAnchor: [0, -18]
+    });
+  }
+  L.marker([s.lat, s.lon], {icon})
+    .addTo(map)
+    .bindPopup(`<b>${s.n}. ${s.name}</b><br>${s.act}`);
+});
+</script>
+</body>
+</html>
