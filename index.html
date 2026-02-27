@@ -21,8 +21,11 @@
   .pin-default { background: #E9C46A; color: #333; text-shadow: none; }
   .pin-finish {
     display: flex; align-items: center; justify-content: center;
-    width: 44px; height: 44px; font-size: 32px;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    width: 32px; height: 32px; font-size: 22px;
+    background: radial-gradient(circle, #ffffff 50%, #f0f0f0 100%);
+    border-radius: 50%;
+    border: 1px solid #333;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.45);
   }
 </style>
 </head>
@@ -36,7 +39,7 @@ const stops = [
   {n:4,  name:"Catedral de la Almudena", lat:40.415651, lon:-3.714552, type:"pregunta", act:"❓ Pregunta"},
   {n:5,  name:"Plaza de la Villa", lat:40.4152002, lon:-3.7105431, type:"pregunta", act:"❓ Pregunta"},
   {n:6,  name:"Teatro Real / Ópera", lat:40.4181323, lon:-3.7102972, type:"video", act:"🎬 Vídeo"},
-  {n:7,  name:"Plaza de Isabel II", lat:40.4182400, lon:-3.7096, type:"foto", act:"📸 Foto"},
+  {n:7,  name:"Plaza de Isabel II", lat:40.4184102, lon:-3.7093957, type:"foto", act:"📸 Foto"},
   {n:8,  name:"Iglesia de San Ginés", lat:40.4172532, lon:-3.7070675, type:"pregunta", act:"❓ Pregunta"},
   {n:9,  name:"Chocolatería San Ginés", lat:40.4169335, lon:-3.7069517, type:"foto", act:"📸 Foto"},
   {n:10, name:"Puerta del Sol — Km 0", lat:40.4166359, lon:-3.7038101, type:"pregunta", act:"❓ Pregunta"},
@@ -66,9 +69,9 @@ stops.forEach(s => {
     icon = L.divIcon({
       className: '',
       html: `<div class="pin-finish">🏁</div>`,
-      iconSize: [44, 44],
-      iconAnchor: [22, 22],
-      popupAnchor: [0, -24]
+      iconSize: [52, 52],
+      iconAnchor: [26, 26],
+      popupAnchor: [0, -28]
     });
   } else {
     icon = L.divIcon({
